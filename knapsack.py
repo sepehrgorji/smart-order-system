@@ -69,3 +69,17 @@ def knapsack_greedy(orders, capacity):
         "total_profit": total_profit,
         "total_resource": total_resource,
     }
+
+
+if __name__ == "__main__":
+    # تست مثال نقض جزوه (ظرفیت 50: DP=220 ولی Greedy=160)
+    counter_orders = [
+        Order(1, 0, 1, 1, 10, 10, 60, "A"),
+        Order(2, 0, 1, 1, 10, 20, 100, "B"),
+        Order(3, 0, 1, 1, 10, 30, 120, "C"),
+    ]
+    dp_res = knapsack_dp(counter_orders, 50, trace_steps=True)
+    gr_res = knapsack_greedy(counter_orders, 50)
+    print("DP Profit:", dp_res["total_profit"], "| Selected:", [o.destination for o in dp_res["selected_orders"]])
+    print("Greedy Profit:", gr_res["total_profit"], "| Selected:", [o.destination for o in gr_res["selected_orders"]])
+    print("Steps:", *dp_res["decision_steps"], sep="\n  ")

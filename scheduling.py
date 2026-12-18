@@ -69,3 +69,21 @@ def schedule_fcfs(orders):
 # ۳. روش ساده دوم (برای مقایسه): صرفاً نزدیک‌ترین مهلت تحویل (EDF)
 def schedule_edf(orders):
     return _build_timeline(merge_sort(orders, criterion="deadline"))
+
+
+
+
+
+if __name__ == "__main__":
+    # تست مثال خود صورت پروژه (A تا F)
+    pdf_orders = [
+        Order(1, 0, 1, 4, 8,  1, 10, "A"),
+        Order(2, 1, 1, 2, 5,  1, 10, "B"),
+        Order(3, 2, 1, 3, 10, 1, 10, "C"),
+        Order(4, 3, 1, 1, 4,  1, 10, "D"),
+        Order(5, 4, 1, 5, 12, 1, 10, "E"),
+        Order(6, 5, 1, 2, 7,  1, 10, "F"),
+    ]
+    for name, func in [("Moore-Hodgson", schedule_moore_hodgson), ("EDF", schedule_edf), ("FCFS", schedule_fcfs)]:
+        res = func(pdf_orders)
+        print(f"{name:14s} -> On-Time: {res['on_time_count']} | Late: {res['late_count']}")

@@ -16,18 +16,20 @@ def sort_builtin(orders, criterion="combined"):
 # ۲. کوله‌پشتی ۰ و ۱ بهینه‌شده (آرایه یک‌بعدی بدون جدول دوبعدی)
 def knapsack_builtin(orders, capacity):
     dp = [0] * (capacity + 1)
-    selected = [() for _ in range(capacity + 1)]
+    mask = [0] * (capacity + 1)
 
-    for order in orders:
+    for i, order in enumerate(orders):
         res = order.resource
         prof = order.profit
+        bit = 1 << i
         for w in range(capacity, res - 1, -1):
             candidate = dp[w - res] + prof
             if candidate > dp[w]:
                 dp[w] = candidate
-                selected[w] = selected[w - res] + (order,)
+                mask[w] = mask[w - res] | bit
 
-    best_orders = list(selected[capacity])
+    best_mask = mask[capacity]
+    best_orders = [orders[i] for i in range(len(orders)) if best_mask & (1 << i)]
     return {
         "selected_orders": best_orders,
         "total_profit": dp[capacity],
