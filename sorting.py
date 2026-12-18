@@ -21,6 +21,9 @@ def get_key_func(criterion="combined"):
     elif criterion == "combined":
         # حالت ترکیبی خواسته پروژه: اولویت بیشتر -> مهلت نزدیک‌تر -> ورود زودتر
         return lambda o: (-o.priority, o.deadline, o.arrival, o.id)
+    elif criterion == "ratio":
+        # مرتب‌سازی نزولی بر اساس نسبت سود به منابع (برای بخش حریصانه کوله‌پشتی)
+        return lambda o: (-(o.profit / o.resource) if o.resource > 0 else float("-inf"), -o.profit, o.id)
     else:
         raise ValueError(f"Unknown criterion: {criterion}")
 
